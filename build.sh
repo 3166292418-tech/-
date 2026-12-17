@@ -2,4 +2,4 @@
 set -euo pipefail
 rm -rf dist
 mkdir -p dist
-tar -xzf website-source.tar.gz -C dist
+cat website-source-*.b64 | tr -d '\n' | base64 -d | tar -xz -C dist
