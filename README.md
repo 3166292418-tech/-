@@ -3,11 +3,14 @@
 Official static website for BIN STUDIO.
 
 ## Cloudflare Pages build settings
+- Production branch: `main`
 - Build command: `bash build.sh`
 - Build output directory: `dist`
-- Root directory: `/`
+- Root directory: `/` (repository root)
 
-The build script extracts the packaged static site into `dist/` so Pages can serve `index.html` and its assets.
+The `build.sh` script joins the ordered `site-b64-00.txt` through `site-b64-10.txt` source chunks, decodes the archive, and extracts the site into `dist/`.
 
-## Source package
-See `website-source.zip` for the complete website source, including HTML, CSS, JavaScript, brand SVGs and visual assets.
+The extracted site includes `index.html`, `styles.css`, `script.js`, brand SVGs, favicon, and visual assets.
+
+## Updates
+Commit changes to `main` to trigger a new Cloudflare Pages deployment.
